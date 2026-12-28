@@ -1,4 +1,6 @@
 // Swap the case of every ASCII letter, and leave every other byte as it is.
+// This works byte by byte because UTF-8 never uses a byte below 128 inside
+// a character past ASCII, so a byte in an ASCII letter range is that letter.
 const fs = require("fs");
 
 const inputName = fs.readdirSync("/input")[0];
